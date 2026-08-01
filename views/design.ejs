@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Tattoo Designs</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/design.css">
+</head>
+<body>
+    <div class="container">
+        <div class="login-box">
+            <h1>🎨 Tattoo Design Gallery</h1>
+            <h2 class="subtitle">Add New Design</h2>
+
+            <form action="/designs" method="POST" enctype="multipart/form-data">
+                <label>Design Name</label>
+                <input type="text" name="designName" placeholder="Design Name" required>
+
+                <label>Category</label>
+                <input type="text" name="category" placeholder="Category" required>
+
+                <label>Description</label>
+                <textarea name="description" placeholder="Description"></textarea>
+
+                <label>Estimated Price</label>
+                <input type="number" name="estimatedPrice" placeholder="Estimated Price" required>
+
+                <label>Estimated Hours</label>
+                <input type="number" name="estimatedHours" placeholder="Estimated Hours" required>
+
+                <label>Image</label>
+                <input type="file" name="image">
+
+                <button>Add Design</button>
+            </form>
+
+            <hr class="appointment-divider">
+
+            <h2 class="appointments-title">Design Gallery</h2>
+
+            <div class="design-grid">
+                <% if (typeof designs !== 'undefined' && designs.length > 0) { %>
+                    <% designs.forEach(design => { %>
+                        <div class="design-item">
+                            <h3><%= design.designName %></h3>
+                            <p><strong>Category:</strong> <%= design.category %></p>
+                            <p><strong>Price:</strong> ₱<%= design.estimatedPrice %></p>
+                            <p><strong>Hours:</strong> <%= design.estimatedHours %></p>
+                            <% if(design.image){ %>
+                                <img src="/uploads/<%= design.image %>" width="150">
+                            <% } %>
+                            <div class="design-actions">
+                                <a href="/designs/delete/<%= design._id %>" class="delete-btn">Delete</a>
+                            </div>
+                        </div>
+                    <% }) %>
+                <% } else { %>
+                    <div class="no-designs">
+                        <h3>📋 No Designs Yet</h3>
+                        <p>Add your first tattoo design!</p>
+                    </div>
+                <% } %>
+            </div>
+
+            <a href="/" class="back-link">← Back to Login</a>
+        </div>
+    </div>
+</body>
+</html>

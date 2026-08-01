@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register | Tattoo Studio</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<div class="container">
+
+    <div class="login-box">
+
+        <h1>Tattoo Studio</h1>
+
+        <h3 class="welcome-text">Create Account</h3>
+
+        <form action="/register" method="POST">
+
+            <label>Full Name</label>
+            <input
+                type="text"
+                name="fullname"
+                placeholder="Enter Full Name"
+                required>
+
+            <label>Username</label>
+            <input
+                type="text"
+                name="username"
+                placeholder="Enter Username"
+                required>
+
+            <label>Email Address</label>
+            <input
+                type="email"
+                name="email"
+                placeholder="Enter Email Address"
+                required>
+
+            <label>Password</label>
+            <input
+                type="password"
+                name="password"
+                placeholder="Enter Password"
+                required>
+
+            <button type="submit">
+                REGISTER
+            </button>
+
+        </form>
+
+        <p>
+            Already have an account?
+            <a href="/">Login Here</a>
+        </p>
+
+    </div>
+
+</div>
+
+</body>
+</html>

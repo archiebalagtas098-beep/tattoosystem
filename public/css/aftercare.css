@@ -1,0 +1,432 @@
+/* Navbar */
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    background: rgba(0, 0, 0, 0.95);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    z-index: 1000;
+    padding: 0 20px;
+}
+
+.nav-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 0;
+}
+
+.nav-brand h2 {
+    color: #fff;
+    font-size: 28px;
+    font-weight: 900;
+    margin: 0;
+    letter-spacing: 4px;
+}
+
+.nav-brand p {
+    color: #666;
+    font-size: 10px;
+    letter-spacing: 4px;
+    margin: 0;
+    text-align: right;
+}
+
+.nav-menu {
+    display: flex;
+    gap: 25px;
+    align-items: center;
+}
+
+.nav-link {
+    color: #888;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    transition: .3s;
+    padding: 5px 0;
+    border-bottom: 2px solid transparent;
+}
+
+.nav-link:hover {
+    color: #fff;
+    border-bottom-color: #ff4444;
+}
+
+.nav-link.active {
+    color: #fff;
+    border-bottom-color: #ff4444;
+}
+
+.nav-actions .btn-login {
+    color: #fff;
+    text-decoration: none;
+    padding: 8px 20px;
+    border: 1px solid #ff4444;
+    background: transparent;
+    transition: .3s;
+    font-weight: bold;
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+.nav-actions .btn-login:hover {
+    background: #ff4444;
+    color: #000;
+}
+
+/* Aftercare Section */
+.aftercare-section {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #000000 0%, #0a0a0a 50%, #1a1a1a 100%);
+    padding-top: 100px;
+    padding-bottom: 60px;
+}
+
+.aftercare-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.aftercare-header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.aftercare-header h1 {
+    color: #fff;
+    font-size: 40px;
+    font-weight: 900;
+    letter-spacing: 5px;
+}
+
+.aftercare-header p {
+    color: #888;
+    font-size: 16px;
+    margin-top: 5px;
+}
+
+/* Free Ointment */
+.free-ointment-box {
+    background: rgba(30, 30, 30, 0.9);
+    border: 2px solid rgba(255, 68, 68, 0.3);
+    padding: 30px;
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    margin-bottom: 40px;
+}
+
+.ointment-icon {
+    font-size: 60px;
+    flex-shrink: 0;
+}
+
+.ointment-content h2 {
+    color: #ff4444;
+    font-size: 28px;
+    margin: 0 0 5px 0;
+}
+
+.ointment-content p {
+    color: #ccc;
+    font-size: 16px;
+    margin: 0 0 15px 0;
+}
+
+.ointment-details {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.ointment-details span {
+    color: #fff;
+    font-size: 14px;
+    padding: 5px 15px;
+    background: rgba(255, 68, 68, 0.1);
+    border: 1px solid rgba(255, 68, 68, 0.2);
+}
+
+/* Healing Timeline */
+.healing-timeline {
+    background: rgba(30, 30, 30, 0.9);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    padding: 30px;
+    margin-bottom: 40px;
+}
+
+.healing-timeline h2 {
+    color: #fff;
+    font-size: 24px;
+    margin-bottom: 5px;
+}
+
+.healing-sub {
+    color: #ff4444;
+    font-size: 16px;
+    margin-bottom: 20px;
+}
+
+.timeline-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.timeline-item {
+    background: rgba(255, 255, 255, 0.03);
+    padding: 20px;
+    text-align: center;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.timeline-item .day {
+    color: #ff4444;
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.timeline-item p {
+    color: #ccc;
+    font-size: 14px;
+    margin: 5px 0;
+}
+
+.timeline-item .tip {
+    color: #888;
+    font-size: 12px;
+    font-style: italic;
+}
+
+/* Recommendations */
+.recommendations-box {
+    background: rgba(30, 30, 30, 0.9);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    padding: 30px;
+    margin-bottom: 40px;
+}
+
+.recommendations-box h2 {
+    color: #fff;
+    font-size: 24px;
+    margin-bottom: 5px;
+}
+
+.rec-sub {
+    color: #ff4444;
+    font-size: 16px;
+    margin-bottom: 20px;
+}
+
+.recommendations-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.rec-item {
+    display: flex;
+    gap: 15px;
+    padding: 15px;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    transition: .3s;
+}
+
+.rec-item:hover {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: rgba(255, 68, 68, 0.2);
+}
+
+.rec-icon {
+    font-size: 30px;
+    flex-shrink: 0;
+}
+
+.rec-content h3 {
+    color: #fff;
+    font-size: 16px;
+    margin: 0 0 5px 0;
+}
+
+.rec-content p {
+    color: #888;
+    font-size: 14px;
+    margin: 0;
+}
+
+/* Important Notes */
+.important-notes {
+    background: rgba(30, 30, 30, 0.9);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    padding: 30px;
+    margin-bottom: 30px;
+}
+
+.important-notes h2 {
+    color: #fff;
+    font-size: 24px;
+    margin-bottom: 15px;
+}
+
+.important-notes ul {
+    list-style: none;
+    padding: 0;
+}
+
+.important-notes ul li {
+    color: #ccc;
+    font-size: 14px;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+.important-notes ul li:last-child {
+    border-bottom: none;
+}
+
+.important-notes ul li strong {
+    color: #ff4444;
+}
+
+.back-link {
+    display: block;
+    text-align: center;
+    margin-top: 30px;
+    color: #888;
+    text-decoration: none;
+    font-weight: bold;
+    transition: .3s;
+}
+
+.back-link:hover {
+    color: #fff;
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+    .timeline-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .recommendations-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .nav-menu {
+        display: none;
+    }
+    
+    .nav-actions {
+        display: none;
+    }
+    
+    .free-ointment-box {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .ointment-details {
+        justify-content: center;
+    }
+    
+    .aftercare-header h1 {
+        font-size: 28px;
+    }
+}
+
+@media (max-width: 480px) {
+    .timeline-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .rec-item {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .free-ointment-box {
+        padding: 20px;
+    }
+    
+    .important-notes {
+        padding: 20px;
+    }
+}
+
+/* Free Ointment with Image */
+.free-ointment-box {
+    background: rgba(30, 30, 30, 0.9);
+        border: 2px solid rgba(255, 68, 68, 0.3);
+            padding: 30px;
+                display: flex;
+                    align-items: center;
+                        gap: 40px;
+                            margin-bottom: 40px;
+                            }
+
+                            .ointment-image {
+                                flex-shrink: 0;
+                                }
+
+                                .ointment-image img {
+                                    width: 150px;
+                                        height: auto;
+                                            filter: drop-shadow(0 0 20px rgba(255, 68, 68, 0.2));
+                                            }
+
+                                            .ointment-content h2 {
+                                                color: #ff4444;
+                                                    font-size: 28px;
+                                                        margin: 0 0 5px 0;
+                                                        }
+
+                                                        .ointment-content p {
+                                                            color: #ccc;
+                                                                font-size: 16px;
+                                                                    margin: 0 0 15px 0;
+                                                                    }
+
+                                                                    .ointment-details {
+                                                                        display: flex;
+                                                                            gap: 20px;
+                                                                                flex-wrap: wrap;
+                                                                                    margin-bottom: 15px;
+                                                                                    }
+
+                                                                                    .ointment-details span {
+                                                                                        color: #fff;
+                                                                                            font-size: 14px;
+                                                                                                padding: 8px 20px;
+                                                                                                    background: rgba(255, 68, 68, 0.1);
+                                                                                                        border: 1px solid rgba(255, 68, 68, 0.2);
+                                                                                                        }
+
+                                                                                                        .ointment-brand {
+                                                                                                            display: flex;
+                                                                                                                gap: 20px;
+                                                                                                                    align-items: center;
+                                                                                                                        padding-top: 10px;
+                                                                                                                            border-top: 1px solid rgba(255, 255, 255, 0.05);
+                                                                                                                            }
+
+                                                                                                                            .ointment-brand .brand-name {
+                                                                                                                                color: #fff;
+                                                                                                                                    font-size: 20px;
+                                                                                                                                        font-weight: 900;
+                                                                                                                                            letter-spacing: 3px;
+                                                                                                                                            }
+
+                                                                                                                                            .ointment-brand .brand-info {
+                                                                                                                                                color: #888;
+                                                                                                                                                    font-size: 14px;
+                                                                                                                                                    }

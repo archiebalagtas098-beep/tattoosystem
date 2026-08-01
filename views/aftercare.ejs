@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Aftercare - TOTATS Skin Art Tattoo</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/aftercare.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <h2>TOTATS</h2>
+                <p>SKIN ART TATTOO</p>
+            </div>
+            <div class="nav-menu">
+                <a href="/" class="nav-link">HOME</a>
+                <a href="/about" class="nav-link">ABOUT US</a>
+                <a href="/artists" class="nav-link">MEET THE ARTISTS</a>
+                <a href="/appointments" class="nav-link">APPOINTMENT</a>
+                <a href="/aftercare" class="nav-link active">AFTERCARE</a>
+                <a href="/contact" class="nav-link">CONTACT</a>
+            </div>
+            <div class="nav-actions">
+                <a href="/login" class="btn-login">Login</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Aftercare Section -->
+    <section class="aftercare-section">
+        <div class="aftercare-container">
+            <div class="aftercare-header">
+                <h1>AFTERCARE</h1>
+                <p>Proper tattoo aftercare for best results</p>
+            </div>
+
+            <!-- Free Ointment with Image -->
+            <div class="free-ointment-box">
+                <div class="ointment-image">
+                    <img src="/images/ointment.png" alt="Tattoo Ointment">
+                </div>
+                <div class="ointment-content">
+                    <h2>FREE OINTMENT</h2>
+                    <p>Every client receives a free Ointment after tattoo session to ensure proper healing.</p>
+                    <div class="ointment-details">
+                        <span>Vitamin A + Vitamin D Ointment</span>
+                        <span>Emollient</span>
+                    </div>
+                    <div class="ointment-brand">
+                        <span class="brand-name">OINTMENT</span>
+                        <span class="brand-info">N190 | 2020</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Admin Form -->
+            <div class="admin-form-box">
+                <h2>Admin Aftercare Management</h2>
+                <p class="form-sub">Add or update aftercare recommendations</p>
+
+                <% if (locals.success) { %>
+                    <div class="success-message">
+                        <%= success %>
+                    </div>
+                <% } %>
+
+                <% if (locals.error) { %>
+                    <div class="error-message">
+                        <%= error %>
+                    </div>
+                <% } %>
+
+                <form action="/aftercare/add" method="POST">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Client Name</label>
+                            <input type="text" name="clientName" placeholder="Enter client name" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Tattoo Design</label>
+                            <input type="text" name="tattooDesign" placeholder="Enter tattoo design" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Ointment Given</label>
+                            <select name="ointmentGiven">
+                                <option value="Yes">Yes</option>
+                                <option value="No">No</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Healing Status</label>
+                            <select name="healingStatus">
+                                <option value="Healing">Healing</option>
+                                <option value="Healed">Healed</option>
+                                <option value="Infection">Infection</option>
+                                <option value="Needs Check">Needs Check</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Recommendations</label>
+                        <textarea name="recommendations" placeholder="Enter aftercare recommendations for this client..." rows="3"></textarea>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Status</label>
+                            <select name="status">
+                                <option value="Ongoing">Ongoing</option>
+                                <option value="Completed">Completed</option>
+                                <option value="Needs Attention">Needs Attention</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-submit">Add Aftercare Record</button>
+                </form>
+            </div>
+
+            <!-- Aftercare Records List -->
+            <div class="records-box">
+                <h2>Aftercare Records</h2>
+                
+                <% if (typeof aftercareRecords !== 'undefined' && aftercareRecords.length > 0) { %>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Client</th>
+                                    <th>Design</th>
+                                    <th>Ointment</th>
+                                    <th>Healing Status</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <% aftercareRecords.forEach(function(record) { %>
+                                    <tr>
+                                        <td><strong><%= record.clientName %></strong></td>
+                                        <td><%= record.tattooDesign %></td>
+                                        <td><%= record.ointmentGiven %></td>
+                                        <td><span class="healing-<%= record.healingStatus.toLowerCase() %>"><%= record.healingStatus %></span></td>
+                                        <td>
+                                            <% if (record.status === 'Completed') { %>
+                                                <span class="status completed">Completed</span>
+                                            <% } else if (record.status === 'Needs Attention') { %>
+                                                <span class="status attention">Needs Attention</span>
+                                            <% } else { %>
+                                                <span class="status ongoing">Ongoing</span>
+                                            <% } %>
+                                        </td>
+                                        <td>
+                                            <a href="/aftercare/edit/<%= record._id %>" class="btn-edit">Edit</a>
+                                            <a href="/aftercare/delete/<%= record._id %>" class="btn-delete" onclick="return confirm('Are you sure?')">Delete</a>
+                                        </td>
+                                    </tr>
+                                <% }); %>
+                            </tbody>
+                        </table>
+                    </div>
+                <% } else { %>
+                    <div class="no-records">
+                        <p>No aftercare records yet.</p>
+                        <p style="font-size: 14px; color: #666;">Add your first record using the form above.</p>
+                    </div>
+                <% } %>
+            </div>
+
+            <!-- Healing Tips -->
+            <div class="healing-tips">
+                <h2>Healing Tips</h2>
+                <div class="tips-grid">
+                    <div class="tip-item">
+                        <span class="tip-icon">1</span>
+                        <h3>Keep It Clean</h3>
+                        <p>Wash gently with mild soap and warm water 2-3 times daily</p>
+                    </div>
+                    <div class="tip-item">
+                        <span class="tip-icon">2</span>
+                        <h3>Apply Ointment</h3>
+                        <p>Use the free ointment sparingly - a thin layer is enough</p>
+                    </div>
+                    <div class="tip-item">
+                        <span class="tip-icon">3</span>
+                        <h3>Don't Scratch</h3>
+                        <p>Itching is normal but resist the urge to scratch</p>
+                    </div>
+                    <div class="tip-item">
+                        <span class="tip-icon">4</span>
+                        <h3>Avoid Sun</h3>
+                        <p>Keep your tattoo out of direct sunlight for 2 weeks</p>
+                    </div>
+                </div>
+            </div>
+
+            <a href="/" class="back-link">Back to Home</a>
+        </div>
+    </section>
+</body>
+</html>

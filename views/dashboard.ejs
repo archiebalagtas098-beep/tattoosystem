@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>TOTATS - SKIN ART TATTOO</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/dashboard.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <h2>TOTATS</h2>
+                <p>SKIN ART TATTOO</p>
+            </div>
+            <div class="nav-menu">
+                <a href="/" class="nav-link active">HOME</a>
+                <a href="#about" class="nav-link">ABOUT US</a>
+                <a href="/artists" class="nav-link">MEET THE ARTISTS</a>
+                <a href="/appointments" class="nav-link">APPOINTMENT</a>
+                <a href="/aftercare" class="nav-link">AFTERCARE</a>
+                <a href="/contact" class="nav-link">CONTACT</a>
+            </div>
+            <div class="nav-actions">
+                <a href="/login" class="btn-login">Login</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section with Swipe Indicator -->
+    <section class="hero">
+        <div class="hero-overlay">
+            <div class="hero-content">
+                <div class="hero-info">
+                    <div class="opening-hours">
+                        <p>OPENING HOURS</p>
+                        <p>9 am - 10 pm</p>
+                        <p class="open-days">open everyday</p>
+                    </div>
+                    <div class="address">
+                        <p>ADDRESS</p>
+                        <p>Blk 8 Lot 4 James St.,</p>
+                        <p>Sarmiento Townville, SJDM, Bulacan</p>
+                    </div>
+                </div>
+
+                <div class="hero-title">
+                    <h1>TOTATS</h1>
+                    <h2>SKIN ART TATTOO</h2>
+                </div>
+
+                <div class="hero-actions">
+                    <a href="/appointments" class="btn-call">APPOINT NOW</a>
+                    <a href="/artists" class="btn-meet">MEET THE TATTO ARTIST ADMIN</a>
+                </div>
+
+                <!-- Swipe Indicator -->
+                <div class="swipe-indicator">
+                    <span class="swipe-text">SWIPE LEFT</span>
+                    <div class="swipe-arrow">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Us Section -->
+    <section id="about" class="about-section">
+        <div class="about-container">
+            <div class="about-content">
+                <h2>ABOUT US</h2>
+                <p class="about-tagline">Tattooing since the 90s</p>
+                <div class="about-text">
+                    <p>I have been tattooing since the 90s, bringing decades of experience and artistry to every design. From traditional to modern styles, every tattoo is crafted with precision, passion, and professionalism.</p>
+                    <p>Our studio is dedicated to providing a clean, safe, and comfortable environment for every client. We use only high-quality inks and sterile equipment to ensure the best results.</p>
+                </div>
+                <div class="about-details">
+                    <div class="about-item">
+                        <span class="about-icon">🎨</span>
+                        <h3>Experience</h3>
+                        <p>30+ years of tattooing experience</p>
+                    </div>
+                    <div class="about-item">
+                        <span class="about-icon">📍</span>
+                        <h3>Location</h3>
+                        <p>Blk 8 Lot 4 James St., Sarmiento Townville, SJDM, Bulacan</p>
+                    </div>
+                    <div class="about-item">
+                        <span class="about-icon">⏰</span>
+                        <h3>Service Hours</h3>
+                        <p>9 am - 10 pm, open everyday</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-links">
+                <a href="/">HOME</a>
+                <a href="#about">ABOUT US</a>
+                <a href="/artists">MEET THE ARTISTS</a>
+                <a href="/appointments">APPOINTMENT</a>
+                <a href="/aftercare">AFTERCARE</a>
+                <a href="/contact">CONTACT</a>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 TOTATS - SKIN ART TATTOO. All rights reserved.</p>
+                <p class="footer-address">Blk 8 Lot 4 James St., Sarmiento Townville, SJDM, Bulacan</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Swipe/Scroll detection
+        let startX = 0;
+        let isSwiping = false;
+
+        document.addEventListener('touchstart', function(e) {
+            startX = e.touches[0].clientX;
+            isSwiping = true;
+        });
+
+        document.addEventListener('touchmove', function(e) {
+            if (!isSwiping) return;
+            const currentX = e.touches[0].clientX;
+            const diff = startX - currentX;
+            
+            if (diff > 50) {
+                document.getElementById('about').scrollIntoView({ 
+                    behavior: 'smooth' 
+                });
+                isSwiping = false;
+            }
+        });
+
+        document.addEventListener('touchend', function() {
+            isSwiping = false;
+        });
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'ArrowDown' || e.key === 'ArrowRight') {
+                document.getElementById('about').scrollIntoView({ 
+                    behavior: 'smooth' 
+                });
+            }
+        });
+
+        let scrollCount = 0;
+        document.addEventListener('wheel', function(e) {
+            if (e.deltaY > 0 && scrollCount === 0) {
+                scrollCount++;
+                document.getElementById('about').scrollIntoView({ 
+                    behavior: 'smooth' 
+                });
+                setTimeout(() => { scrollCount = 0; }, 1000);
+            }
+        });
+
+        document.querySelector('.swipe-indicator')?.addEventListener('click', function() {
+            document.getElementById('about').scrollIntoView({ 
+                behavior: 'smooth' 
+            });
+        });
+    </script>
+</body>
+</html>
