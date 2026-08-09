@@ -1,19 +1,26 @@
 import express from "express";
 
 import verifyToken from "../middleware/verifyToken.js";
+import authorize from "../middleware/auth.js";
+import upload from "../middleware/upload.js";
 
 import {
-    appointmentPage,
-        createAppointment,
-            deleteAppointment
-            } from "../controllers/appointmentController.js";
+    listArtists,
+    myAppointments,
+    createAppointment,
+    cancelAppointment
+} from "../controllers/appointmentController.js";
 
-            const router = express.Router();
+const router = express.Router();
 
-            router.get("/", verifyToken, appointmentPage);
+router.use(verifyToken, authorize("client"));
 
-            router.post("/", verifyToken, createAppointment);
+router.get("/artists", listArtists);
 
-            router.get("/delete/:id", verifyToken, deleteAppointment);
+router.get("/", myAppointments);
 
-            export default router;
+router.post("/", upload.single("reference"), createAppointment);
+
+router.patch("/:id/cancel", cancelAppointment);
+
+export default router;

@@ -1,27 +1,26 @@
 import express from "express";
+
 import {
+    homePage,
     loginPage,
-        registerPage,
-            register,
-                login,
-                    dashboard,
-                        logout
-                        } from "../controllers/authController.js";
+    registerPage,
+    register,
+    login,
+    logout
+} from "../controllers/authController.js";
 
-                        import verifyToken from "../middleware/verifyToken.js";
+const router = express.Router();
 
-                        const router = express.Router();
+router.get("/", homePage);
 
-                        router.get("/", loginPage);
+router.get("/login", loginPage);
 
-                        router.get("/register", registerPage);
+router.post("/login", login);
 
-                        router.post("/register", register);
+router.get("/register", registerPage);
 
-                        router.post("/login", login);
+router.post("/register", register);
 
-                        router.get("/dashboard", verifyToken, dashboard);
+router.get("/logout", logout);
 
-                        router.get("/logout", logout);
-
-                        export default router;
+export default router;

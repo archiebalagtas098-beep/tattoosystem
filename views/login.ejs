@@ -16,6 +16,10 @@
 
         <h3 class="welcome-text">Welcome Client</h3>
 
+        <% if (error) { %>
+            <p class="error-text"><%= error %></p>
+        <% } %>
+
         <form action="/login" method="POST">
 
             <label>Username</label>

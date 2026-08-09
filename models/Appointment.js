@@ -1,64 +1,64 @@
 import mongoose from "mongoose";
 
+export const APPOINTMENT_STATUSES = [
+    "Pending",
+    "Confirmed",
+    "Completed",
+    "Cancelled"
+];
+
 const appointmentSchema = new mongoose.Schema(
-{
-    customer: {
+    {
+        client: {
             type: mongoose.Schema.Types.ObjectId,
-                    ref: "User",
-                            required: true
-                                },
+            ref: "User",
+            required: true
+        },
+        clientName: {
+            type: String,
+            required: true,
+            trim: true
+        },
+        phone: {
+            type: String,
+            required: true,
+            trim: true
+        },
+        artist: {
+            type: mongoose.Schema.Types.ObjectId,
+            ref: "User",
+            default: null
+        },
+        date: {
+            type: Date,
+            required: true
+        },
+        time: {
+            type: String,
+            required: true,
+            trim: true
+        },
+        tattooType: {
+            type: String,
+            required: true,
+            trim: true
+        },
+        description: {
+            type: String,
+            default: "",
+            trim: true
+        },
+        referencePhoto: {
+            type: String,
+            default: ""
+        },
+        status: {
+            type: String,
+            enum: APPOINTMENT_STATUSES,
+            default: "Pending"
+        }
+    },
+    { timestamps: true }
+);
 
-                                    artist: {
-                                            type: mongoose.Schema.Types.ObjectId,
-                                                    ref: "User",
-                                                            required: true
-                                                                },
-
-                                                                    tattooDesign: {
-                                                                            type: String,
-                                                                                    required: true,
-                                                                                            trim: true
-                                                                                                },
-
-                                                                                                    placement: {
-                                                                                                            type: String,
-                                                                                                                    required: true
-                                                                                                                        },
-
-                                                                                                                            size: {
-                                                                                                                                    type: String,
-                                                                                                                                            enum: ["XS", "S", "M", "L", "XL"],
-                                                                                                                                                    required: true
-                                                                                                                                                        },
-
-                                                                                                                                                            appointmentDate: {
-                                                                                                                                                                    type: Date,
-                                                                                                                                                                            required: true
-                                                                                                                                                                                },
-
-                                                                                                                                                                                    appointmentTime: {
-                                                                                                                                                                                            type: String,
-                                                                                                                                                                                                    required: true
-                                                                                                                                                                                                        },
-
-                                                                                                                                                                                                            notes: {
-                                                                                                                                                                                                                    type: String,
-                                                                                                                                                                                                                            default: ""
-                                                                                                                                                                                                                                },
-
-                                                                                                                                                                                                                                    status: {
-                                                                                                                                                                                                                                            type: String,
-                                                                                                                                                                                                                                                    enum: [
-                                                                                                                                                                                                                                                                "Pending",
-                                                                                                                                                                                                                                                                            "Approved",
-                                                                                                                                                                                                                                                                                        "Completed",
-                                                                                                                                                                                                                                                                                                    "Cancelled"
-                                                                                                                                                                                                                                                                                                            ],
-                                                                                                                                                                                                                                                                                                                    default: "Pending"
-                                                                                                                                                                                                                                                                                                                        }
-                                                                                                                                                                                                                                                                                                                        },
-                                                                                                                                                                                                                                                                                                                        {
-                                                                                                                                                                                                                                                                                                                            timestamps: true
-                                                                                                                                                                                                                                                                                                                            });
-
-                                                                                                                                                                                                                                                                                                                            export default mongoose.model("Appointment", appointmentSchema);
+export default mongoose.model("Appointment", appointmentSchema);
