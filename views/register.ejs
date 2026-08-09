@@ -16,6 +16,10 @@
 
         <h3 class="welcome-text">Create Account</h3>
 
+        <% if (error) { %>
+            <p class="error-text"><%= error %></p>
+        <% } %>
+
         <form action="/register" method="POST">
 
             <label>Full Name</label>
@@ -54,7 +58,7 @@
 
         <p>
             Already have an account?
-            <a href="/">Login Here</a>
+            <a href="/login">Login Here</a>
         </p>
 
     </div>

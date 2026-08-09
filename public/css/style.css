@@ -267,3 +267,8 @@ hr {
     border-top: 1px solid rgba(255, 255, 255, 0.2);
     margin: 30px 0;
 }
+.error-text {
+    color: #f57373;
+    font-size: 13px;
+    margin-bottom: 10px;
+}

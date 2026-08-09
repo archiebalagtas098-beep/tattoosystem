@@ -2,85 +2,81 @@ import bcrypt from "bcryptjs";
 import User from "../models/User.js";
 import generateToken from "../utils/generateToken.js";
 
-// Login Page
+export const dashboardPathFor = (role) =>
+    role === "admin" ? "/admin/dashboard" : "/dashboard";
+
+export const homePage = (req, res) => {
+    res.render("home");
+};
+
 export const loginPage = (req, res) => {
-    res.render("login");
-    };
+    res.render("login", { error: null });
+};
 
-    // Register Page
-    export const registerPage = (req, res) => {
-        res.render("register");
-        };
+export const registerPage = (req, res) => {
+    res.render("register", { error: null });
+};
 
-        // Register User
-        export const register = async (req, res) => {
-            try {
-                    const { fullname, username, email, password } = req.body;
+export const register = async (req, res) => {
+    try {
+        const { fullname, username, email, password } = req.body;
 
-                            const existingUser = await User.findOne({
-                                        $or: [{ email }, { username }]
-                                                });
+        const existingUser = await User.findOne({
+            $or: [{ email }, { username }]
+        });
 
-                                                        if (existingUser) {
-                                                                    return res.send("Username or Email already exists.");
-                                                                            }
+        if (existingUser) {
+            return res.status(400).render("register", {
+                error: "Username or email already exists."
+            });
+        }
 
-                                                                                    const hashedPassword = await bcrypt.hash(password, 12);
+        const hashedPassword = await bcrypt.hash(password, 12);
 
-                                                                                            await User.create({
-                                                                                                        fullname,
-                                                                                                                    username,
-                                                                                                                                email,
-                                                                                                                                            password: hashedPassword
-                                                                                                                                                    });
+        await User.create({
+            fullname,
+            username,
+            email,
+            password: hashedPassword,
+            role: "client"
+        });
 
-                                                                                                                                                            res.redirect("/");
-                                                                                                                                                                } catch (error) {
-                                                                                                                                                                        console.log(error);
-                                                                                                                                                                                res.status(500).send("Server Error");
-                                                                                                                                                                                    }
-                                                                                                                                                                                    };
+        res.redirect("/login");
+    } catch (error) {
+        console.error(error);
+        res.status(500).render("register", {
+            error: "Server error. Please try again."
+        });
+    }
+};
 
-                                                                                                                                                                                    // Login User
-                                                                                                                                                                                    export const login = async (req, res) => {
-                                                                                                                                                                                        try {
-                                                                                                                                                                                                const { username, password } = req.body;
+export const login = async (req, res) => {
+    try {
+        const { username, password } = req.body;
 
-                                                                                                                                                                                                        const user = await User.findOne({ username });
+        const user = await User.findOne({ username });
 
-                                                                                                                                                                                                                if (!user) {
-                                                                                                                                                                                                                            return res.send("Invalid Username or Password");
-                                                                                                                                                                                                                                    }
+        if (!user || !(await bcrypt.compare(password, user.password))) {
+            return res.status(401).render("login", {
+                error: "Invalid username or password."
+            });
+        }
 
-                                                                                                                                                                                                                                            const isMatch = await bcrypt.compare(password, user.password);
+        res.cookie("token", generateToken(user), {
+            httpOnly: true,
+            maxAge: 24 * 60 * 60 * 1000
+        });
 
-                                                                                                                                                                                                                                                    if (!isMatch) {
-                                                                                                                                                                                                                                                                return res.send("Invalid Username or Password");
-                                                                                                                                                                                                                                                                        }
+        res.redirect(dashboardPathFor(user.role));
+    } catch (error) {
+        console.error(error);
+        res.status(500).render("login", {
+            error: "Server error. Please try again."
+        });
+    }
+};
 
-                                                                                                                                                                                                                                                                                const token = generateToken(user);
-
-                                                                                                                                                                                                                                                                                        res.cookie("token", token, {
-                                                                                                                                                                                                                                                                                                    httpOnly: true,
-                                                                                                                                                                                                                                                                                                                maxAge: 24 * 60 * 60 * 1000
-                                                                                                                                                                                                                                                                                                                        });
-
-                                                                                                                                                                                                                                                                                                                                res.redirect("/dashboard");
-                                                                                                                                                                                                                                                                                                                                    } catch (error) {
-                                                                                                                                                                                                                                                                                                                                            console.log(error);
-                                                                                                                                                                                                                                                                                                                                                    res.status(500).send("Server Error");
-                                                                                                                                                                                                                                                                                                                                                        }
-                                                                                                                                                                                                                                                                                                                                                        };
-
-                                                                                                                                                                                                                                                                                                                                                        // Dashboard
-                                                                                                                                                                                                                                                                                                                                                        export const dashboard = (req, res) => {
-                                                                                                                                                                                                                                                                                                                                                            res.render("dashboard", {
-                                                                                                                                                                                                                                                                                                                                                                    user: req.user
-                                                                                                                                                                                                                                                                                                                                                                        });
-                                                                                                                                                                                                                                                                                                                                                                        };
-
-                                                                                                                                                                                                                                                                                                                                                                        // Logout
-                                                                                                                                                                                                                                                                                                                                                                        export const logout = (req, res) => {
-                                                                                                                                                                                                                                                                                                                                                                            res.clearCookie("token");
-                                                                                                                                                                                                                                                                                                                                                                                res.redirect("/");
-                                                                                                                                                                                                                                                                                                                                                                                };
+export const logout = (req, res) => {
+    res.clearCookie("token");
+    res.redirect("/login");
+};

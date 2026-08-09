@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/css/admindashboard.css">
+    <title>Admin Dashboard | Totats Skin Art Tattoo</title>
+</head>
+
+<body data-statuses="<%= statuses.join(',') %>">
+
+    <nav class="navbar">
+
+        <div class="logo">
+            Totats<span>Admin Dashboard</span>
+        </div>
+
+        <ul class="nav-links">
+            <li><a href="/designs">Designs</a></li>
+            <li><a href="/inventory">Inventory</a></li>
+            <li><a href="/logout">Logout</a></li>
+        </ul>
+
+    </nav>
+
+
+    <main class="container">
+
+        <section class="stats">
+
+            <div class="stat-card">
+                <p>Total Appointments</p>
+                <h2 id="totalAppointments"><%= stats.totalAppointments %></h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Pending</p>
+                <h2 id="pendingAppointments"><%= stats.pendingAppointments %></h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Confirmed</p>
+                <h2 id="confirmedAppointments"><%= stats.confirmedAppointments %></h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Completed</p>
+                <h2 id="completedAppointments"><%= stats.completedAppointments %></h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Cancelled</p>
+                <h2 id="cancelledAppointments"><%= stats.cancelledAppointments %></h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Clients</p>
+                <h2 id="totalClients"><%= stats.totalClients %></h2>
+            </div>
+
+        </section>
+
+
+        <section class="dashboard-section">
+
+            <div class="section-header">
+                <h2>Appointments</h2>
+                <span id="lastUpdated"></span>
+            </div>
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Client</th>
+                        <th>Contact</th>
+                        <th>Artist</th>
+                        <th>Date</th>
+                        <th>Time</th>
+                        <th>Tattoo Type</th>
+                        <th>Reference</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody id="appointmentsBody"></tbody>
+
+            </table>
+
+        </section>
+
+    </main>
+
+    <script src="/js/admindashboard.js"></script>
+
+</body>
+</html>
